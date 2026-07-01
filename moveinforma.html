@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoveInforma — Protótipo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --primary:#5B3CC4;
+  --primary-dark:#3D2785;
+  --primary-light:#EFE9FB;
+  --teal:#0EA5A0;
+  --teal-light:#DFF6F4;
+  --coral:#FF6B5B;
+  --coral-light:#FFE7E3;
+  --bg:#FAF7F2;
+  --surface:#FFFFFF;
+  --ink:#1F1B2E;
+  --muted:#6B6478;
+  --line:#EAE4F4;
+  --radius:22px;
+  --radius-sm:14px;
+  --shadow: 0 18px 40px -22px rgba(61,39,133,0.35);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 500px at 15% -10%, #EFE7FB 0%, transparent 60%),
+    radial-gradient(700px 500px at 110% 10%, #DDF4F1 0%, transparent 55%),
+    var(--bg);
+  font-family:'Plus Jakarta Sans', sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px 16px;
+}
+.page-wrap{
+  width:100%;
+  max-width:1080px;
+  display:flex;
+  gap:48px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.intro{
+  max-width:330px;
+  padding:8px 4px;
+}
+.intro .eyebrow{
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--teal);
+  margin-bottom:10px;
+}
+.intro h1{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:38px;
+  line-height:1.08;
+  margin:0 0 14px;
+  color:var(--primary-dark);
+  letter-spacing:-0.5px;
+}
+.intro p{
+  font-size:15px;
+  line-height:1.6;
+  color:var(--muted);
+  margin:0 0 22px;
+}
+.swatches{
+  display:flex;
+  gap:8px;
+  margin-bottom:18px;
+}
+.sw{
+  width:30px;height:30px;border-radius:9px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+}
+.legend{
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.7;
+  border-left:2px solid var(--line);
+  padding-left:14px;
+}
+.legend b{color:var(--ink);}
+
+/* PHONE FRAME */
+.phone{
+  width:375px;
+  height:780px;
+  background:#0D0B14;
+  border-radius:48px;
+  padding:14px;
+  box-shadow: var(--shadow), 0 0 0 1px rgba(0,0,0,0.04);
+  position:relative;
+  flex-shrink:0;
+}
+.notch{
+  position:absolute;
+  top:14px; left:50%; transform:translateX(-50%);
+  width:120px; height:26px;
+  background:#0D0B14;
+  border-radius:0 0 16px 16px;
+  z-index:50;
+}
+.screen-area{
+  width:100%; height:100%;
+  background:var(--surface);
+  border-radius:34px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+.statusbar{
+  height:44px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 26px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink);
+}
+.statusbar .icons{display:flex; gap:5px; align-items:center;}
+
+.screens{
+  flex:1;
+  position:relative;
+  overflow:hidden;
+}
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  background:var(--surface);
+  transform:translateX(100%);
+  transition:transform .38s cubic-bezier(.4,0,.2,1);
+  opacity:0;
+  pointer-events:none;
+}
+.screen.active{
+  transform:translateX(0);
+  opacity:1;
+  pointer-events:auto;
+  z-index:5;
+}
+.screen.under{
+  transform:translateX(-30%);
+  opacity:1;
+  z-index:1;
+}
+.screen-scroll{
+  flex:1;
+  overflow-y:auto;
+  padding:18px 20px 110px;
+  -ms-overflow-style:none;
+  scrollbar-width:none;
+}
+.screen-scroll::-webkit-scrollbar{display:none;}
+
+/* TOPBAR */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:6px 20px 14px;
+}
+.brand{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:23px;
+  color:var(--primary-dark);
+  letter-spacing:-0.3px;
+}
+.icon-btn{
+  width:38px; height:38px;
+  border-radius:12px;
+  background:var(--primary-light);
+  display:flex; align-items:center; justify-content:center;
+  border:none; cursor:pointer; color:var(--primary);
+  flex-shrink:0;
+}
+.icon-btn.ghost{background:transparent; color:var(--ink);}
+.icon-btn svg{width:18px; height:18px;}
+.title-row{
+  display:flex; align-items:center; gap:12px;
+  padding:6px 20px 16px;
+}
+.title-row h2{
+  font-family:'Fraunces', serif;
+  font-size:21px; font-weight:600; margin:0;
+  color:var(--ink);
+}
+
+/* HOME */
+.hero-card{
+  background:linear-gradient(135deg, var(--primary) 0%, #7456D6 60%, var(--teal) 130%);
+  border-radius:var(--radius);
+  padding:20px;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:14px;
+  cursor:pointer;
+}
+.hero-card::after{
+  content:"";
+  position:absolute; right:-30px; top:-30px;
+  width:140px; height:140px;
+  background:rgba(255,255,255,0.12);
+  border-radius:50%;
+}
+.hero-tag{
+  font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  background:rgba(255,255,255,0.18);
+  display:inline-block; padding:4px 10px; border-radius:20px; margin-bottom:10px;
+}
+.hero-card h3{
+  font-family:'Fraunces', serif;
+  font-size:22px; margin:0 0 6px; font-weight:600;
+}
+.hero-card p{margin:0; font-size:13px; opacity:.92; max-width:80%;}
+.libras-pill{
+  display:inline-flex; align-items:center; gap:5px;
+  margin-top:12px;
+  background:rgba(255,255,255,0.16);
+  padding:5px 10px; border-radius:20px;
+  font-size:11.5px; font-weight:700;
+}
+.grid2{
+  display:grid; grid-template-columns:1fr 1fr; gap:12px;
+  margin-bottom:14px;
+}
+.tile{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:18px 16px;
+  cursor:pointer;
+  transition:transform .15s, box-shadow .15s;
+}
+.tile:active{transform:scale(.97);}
+.tile .ti-icon{
+  width:42px; height:42px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:12px;
+}
+.tile h4{margin:0 0 3px; font-size:15px; font-weight:700;}
+.tile span{font-size:12px; color:var(--muted);}
+
+.section-label{
+  font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+  color:var(--muted); margin:18px 0 10px;
+}
+.mini-list .mini-item{
+  display:flex; gap:12px; align-items:center;
+  padding:11px 0; border-bottom:1px solid var(--line);
+  cursor:pointer;
+}
+.mini-list .mini-item:last-child{border-bottom:none;}
+.mini-thumb{
+  width:46px; height:46px; border-radius:11px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.mini-item .body{flex:1; min-width:0;}
+.mini-item .body h5{margin:0 0 2px; font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.mini-item .body p{margin:0; font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+
+/* CHIPS */
+.chip-row{display:flex; gap:8px; overflow-x:auto; padding:2px 20px 14px; margin:0 -20px;}
+.chip-row::-webkit-scrollbar{display:none;}
+.chip{
+  flex-shrink:0;
+  padding:8px 15px; border-radius:20px;
+  font-size:12.5px; font-weight:700;
+  background:var(--surface); border:1.5px solid var(--line); color:var(--muted);
+  cursor:pointer; white-space:nowrap;
+}
+.chip.active{background:var(--primary); border-color:var(--primary); color:#fff;}
+
+.search-bar{
+  display:flex; align-items:center; gap:9px;
+  background:#F4F1FB; border-radius:14px; padding:11px 14px;
+  margin-bottom:14px; color:var(--muted);
+}
+.search-bar input{
+  border:none; background:transparent; outline:none; font-size:13.5px;
+  width:100%; font-family:inherit; color:var(--ink);
+}
+
+.term-card{
+  display:flex; align-items:center; gap:13px;
+  background:var(--surface); border:1px solid var(--line);
+  border-radius:16px; padding:13px 14px; margin-bottom:10px;
+  cursor:pointer;
+}
+.term-card .badge{
+  width:44px; height:44px; border-radius:12px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:14px;
+}
+.term-card .info{flex:1;}
+.term-card h5{margin:0 0 2px; font-size:14.5px; font-weight:700;}
+.term-card .tag{font-size:11px; color:var(--muted); font-weight:600;}
+.chev{color:#C9C2DF; flex-shrink:0;}
+
+/* DETAIL */
+.video-card{
+  border-radius:18px; overflow:hidden; position:relative;
+  height:160px;
+  background:linear-gradient(135deg,#2A1B5E 0%, var(--primary) 55%, var(--teal) 130%);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:8px; cursor:pointer;
+}
+.video-card .duration{
+  position:absolute; bottom:10px; right:12px;
+  background:rgba(0,0,0,0.45); color:#fff; font-size:11px; font-weight:700;
+  padding:3px 8px; border-radius:6px;
+}
+.play-circle{
+  width:54px; height:54px; border-radius:50%;
+  background:rgba(255,255,255,0.95);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 20px rgba(0,0,0,0.25);
+}
+.play-circle svg{width:20px; height:20px; margin-left:3px;}
+.field-label{font-size:13px; font-weight:700; margin:14px 0 8px; color:var(--ink);}
+
+.interp-card{
+  border-radius:18px; overflow:hidden; position:relative;
+  height:200px;
+  background:linear-gradient(160deg, #1B1430 0%, #3D2785 70%);
+  margin-bottom:4px; cursor:pointer;
+}
+.signer{
+  position:absolute; left:50%; top:38%; transform:translate(-50%,-50%);
+}
+.caption-strip{
+  position:absolute; left:0; right:0; bottom:0;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(2px);
+  padding:9px 14px;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.caption-strip span{
+  color:#fff; font-size:12px; font-weight:600;
+  display:inline-block;
+  animation:ticker 9s linear infinite;
+}
+@keyframes ticker{
+  0%{transform:translateX(8%);}
+  100%{transform:translateX(-100%);}
+}
+.cc-badge{
+  position:absolute; top:12px; right:12px;
+  background:rgba(255,255,255,0.18); color:#fff;
+  font-size:10.5px; font-weight:800; letter-spacing:.04em;
+  padding:3px 7px; border-radius:6px;
+}
+.body-text{font-size:13.5px; line-height:1.7; color:var(--muted); margin:6px 0 0;}
+.action-row{display:flex; gap:10px; margin-top:20px;}
+.btn{
+  flex:1; border:none; border-radius:14px; padding:13px;
+  font-weight:700; font-size:13.5px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:7px;
+}
+.btn-primary{background:var(--primary); color:#fff;}
+.btn-outline{background:var(--surface); color:var(--ink); border:1.5px solid var(--line);}
+.btn-outline.saved{background:var(--coral-light); border-color:var(--coral); color:var(--coral);}
+
+/* NEWS */
+.news-card{
+  border:1px solid var(--line); border-radius:18px; overflow:hidden; margin-bottom:14px; cursor:pointer;
+}
+.news-thumb{
+  height:110px;
+  display:flex; align-items:center; justify-content:center; position:relative;
+}
+.news-thumb .play-circle{width:42px; height:42px;}
+.news-thumb .play-circle svg{width:16px; height:16px;}
+.news-body{padding:13px 14px;}
+.news-body h5{margin:0 0 5px; font-size:14px; font-weight:700; line-height:1.4;}
+.news-meta{display:flex; align-items:center; gap:8px; font-size:11px; color:var(--muted); font-weight:600;}
+.libras-tag{
+  display:inline-flex; align-items:center; gap:4px;
+  background:var(--teal-light); color:#0B7A76; font-weight:800;
+  padding:3px 8px; border-radius:7px; font-size:10px;
+}
+
+/* MAP */
+.map-visual{
+  height:160px; border-radius:18px; position:relative; overflow:hidden;
+  background:
+    linear-gradient(0deg, rgba(91,60,196,0.06), rgba(91,60,196,0.06)),
+    repeating-linear-gradient(0deg, transparent, transparent 17px, rgba(91,60,196,0.08) 18px),
+    repeating-linear-gradient(90deg, transparent, transparent 17px, rgba(91,60,196,0.08) 18px),
+    #EFEAFA;
+  margin-bottom:16px;
+}
+.pin{
+  position:absolute; width:26px; height:26px; border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 12px rgba(0,0,0,0.18);
+}
+.pin svg{transform:rotate(45deg); width:11px; height:11px;}
+.place-card{
+  display:flex; gap:12px; align-items:flex-start;
+  padding:13px 0; border-bottom:1px solid var(--line);
+}
+.place-card:last-child{border-bottom:none;}
+.place-icon{
+  width:40px; height:40px; border-radius:11px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.place-card h5{margin:0 0 3px; font-size:13.5px; font-weight:700;}
+.place-card p{margin:0 0 6px; font-size:11.5px; color:var(--muted);}
+
+/* OFFLINE */
+.storage-card{
+  background:linear-gradient(135deg, var(--teal) 0%, #0B7A76 100%);
+  border-radius:18px; padding:18px; color:#fff; margin-bottom:18px;
+}
+.storage-card .top{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
+.storage-bar{height:8px; background:rgba(255,255,255,0.25); border-radius:10px; overflow:hidden;}
+.storage-bar i{display:block; height:100%; width:34%; background:#fff; border-radius:10px;}
+.offline-row{
+  display:flex; align-items:center; gap:12px;
+  padding:12px 0; border-bottom:1px solid var(--line);
+}
+.offline-row:last-child{border-bottom:none;}
+.check-dot{
+  width:22px; height:22px; border-radius:50%; background:var(--teal-light); color:#0B7A76;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.empty-state{
+  text-align:center; padding:50px 20px; color:var(--muted);
+}
+.empty-state .ic{
+  width:64px; height:64px; border-radius:18px; background:var(--primary-light); color:var(--primary);
+  display:flex; align-items:center; justify-content:center; margin:0 auto 16px;
+}
+.empty-state h4{color:var(--ink); margin:0 0 6px; font-size:15px;}
+.empty-state p{font-size:12.5px; margin:0;}
+
+/* COLLAB MODAL */
+.fab{
+  position:absolute; right:18px; bottom:96px; z-index:30;
+  width:50px; height:50px; border-radius:16px;
+  background:var(--coral); color:#fff; border:none;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 12px 24px -8px rgba(255,107,91,0.6); cursor:pointer;
+}
+.sheet-overlay{
+  position:absolute; inset:0; background:rgba(20,12,40,0.45);
+  z-index:60; display:flex; align-items:flex-end;
+  opacity:0; pointer-events:none; transition:opacity .25s;
+}
+.sheet-overlay.show{opacity:1; pointer-events:auto;}
+.sheet{
+  background:var(--surface); width:100%; border-radius:24px 24px 0 0;
+  padding:20px 20px 26px;
+  transform:translateY(100%); transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.sheet-overlay.show .sheet{transform:translateY(0);}
+.sheet-handle{width:36px; height:4px; background:var(--line); border-radius:4px; margin:0 auto 16px;}
+.sheet h4{font-family:'Fraunces', serif; margin:0 0 4px; font-size:18px;}
+.sheet p{margin:0 0 16px; font-size:12.5px; color:var(--muted);}
+.sheet input, .sheet textarea{
+  width:100%; border:1.5px solid var(--line); border-radius:12px;
+  padding:11px 13px; font-family:inherit; font-size:13px; margin-bottom:10px; outline:none;
+}
+.sheet textarea{resize:none; height:64px;}
+.sheet input:focus, .sheet textarea:focus{border-color:var(--primary);}
+
+/* BOTTOM NAV */
+.bottomnav{
+  position:absolute; left:0; right:0; bottom:0;
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  display:flex; padding:10px 8px 16px;
+  z-index:20;
+}
+.nav-btn{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;
+  background:none; border:none; cursor:pointer; color:#B6AFCB; font-size:10px; font-weight:700;
+  padding:4px 0;
+}
+.nav-btn svg{width:21px; height:21px;}
+.nav-btn.active{color:var(--primary);}
+
+.toast{
+  position:absolute; bottom:90px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:#1F1B2E; color:#fff; padding:10px 18px; border-radius:30px;
+  font-size:12.5px; font-weight:600; z-index:80; opacity:0; transition:all .3s;
+  white-space:nowrap; pointer-events:none;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+@media (max-width:760px){
+  .page-wrap{flex-direction:column;}
+  .intro{text-align:center; max-width:375px;}
+  .legend{text-align:left;}
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+  <div class="intro">
+    <div class="eyebrow">Protótipo navegável</div>
+    <h1>MoveInforma</h1>
+    <p>Conteúdo técnico e notícias acessíveis em Libras — visão do usuário final. Toque nos cartões do telefone para navegar entre as telas.</p>
+    <div class="swatches">
+      <div class="sw" style="background:#5B3CC4" title="Roxo Libras — identidade, dignidade, comunicação"></div>
+      <div class="sw" style="background:#0EA5A0" title="Verde-azulado — acessibilidade, crescimento, equilíbrio"></div>
+      <div class="sw" style="background:#FF6B5B" title="Coral — energia, ação, novidade"></div>
+      <div class="sw" style="background:#FAF7F2" title="Areia — acolhimento, clareza, descanso visual"></div>
+    </div>
+    <div class="legend">
+      <b>Roxo</b> remete a sabedoria, dignidade e identidade — cor adotada por diversas comunidades surdas.<br><br>
+      <b>Verde-azulado</b> transmite confiança e acessibilidade, sem o alarme do vermelho.<br><br>
+      <b>Coral</b> é usado com moderação para ações e novidades, mantendo o app calmo e legível.
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen-area">
+      <div class="statusbar">
+        <span id="clock">9:41</span>
+        <div class="icons">
+          <svg width="15" height="11" viewBox="0 0 18 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1F1B2E"/><rect x="5" y="4" width="3" height="8" rx="1" fill="#1F1B2E"/><rect x="10" y="1" width="3" height="11" rx="1" fill="#1F1B2E"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1F1B2E" opacity=".3"/></svg>
+        </div>
+      </div>
+
+      <div class="screens" id="screens">
+
+        <!-- HOME -->
+        <section class="screen active" data-screen="home">
+          <div class="screen-scroll">
+            <div class="topbar">
+              <div class="brand">MoveInforma</div>
+              <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+            </div>
+
+            <div class="hero-card" onclick="go('news-list')">
+              <span class="hero-tag">Ao vivo</span>
+              <h3>Notícias</h3>
+              <p>Acontecimentos da comunidade, do Senac e da Move.</p>
+              <span class="libras-pill"><span class="ico" data-icon="Hands"></span> Tradução em Libras</span>
+            </div>
+
+            <div class="grid2">
+              <div class="tile" onclick="go('glossario')">
+                <div class="ti-icon" style="background:var(--primary-light); color:var(--primary)"><span class="ico" data-icon="Book"></span></div>
+                <h4>Glossário</h4>
+                <span>Termos técnicos</span>
+              </div>
+              <div class="tile" onclick="go('mapa')">
+                <div class="ti-icon" style="background:var(--teal-light); color:#0B7A76"><span class="ico" data-icon="Map"></span></div>
+                <h4>Mapa</h4>
+                <span>Locais acessíveis</span>
+              </div>
+              <div class="tile" onclick="go('favoritos')">
+                <div class="ti-icon" style="background:var(--coral-light); color:var(--coral)"><span class="ico" data-icon="Heart"></span></div>
+                <h4>Favoritos</h4>
+                <span>Seus salvos</span>
+              </div>
+              <div class="tile" onclick="go('offline')">
+                <div class="ti-icon" style="background:#FFF3D6; color:#A6760A"><span class="ico" data-icon="Download"></span></div>
+                <h4>Offline</h4>
+                <span>Sem internet</span>
+              </div>
+            </div>
+
+            <div class="section-label">Continue aprendendo</div>
+            <div class="mini-list">
+              <div class="mini-item" onclick="openTerm('programacao')">
+                <div class="mini-thumb" style="background:var(--primary-light); color:var(--primary)"><span class="ico" data-icon="Code"></span></div>
+                <div class="body"><h5>Programação</h5><p>Glossário · TI</p></div>
+                <span class="chev"><span class="ico" data-icon="Chev"></span></span>
+              </div>
+              <div class="mini-item" onclick="openTerm('rede')">
+                <div class="mini-thumb" style="background:var(--teal-light); color:#0B7A76"><span class="ico" data-icon="Net"></span></div>
+                <div class="body"><h5>Rede de Computadores</h5><p>Glossário · TI</p></div>
+                <span class="chev"><span class="ico" data-icon="Chev"></span></span>
+              </div>
+            </div>
+          </div>
+          <button class="fab" onclick="openSheet()" title="Sugerir termo"><span class="ico" data-icon="Plus"></span></button>
+          <div class="bottomnav" data-nav="home"></div>
+        </section>
+
+        <!-- GLOSSARIO LIST -->
+        <section class="screen" data-screen="glossario">
+          <div class="screen-scroll">
+            <div class="topbar">
+              <div class="brand" style="font-size:19px">Glossário</div>
+              <button class="icon-btn ghost" onclick="go('home')"><span class="ico" data-icon="Close"></span></button>
+            </div>
+            <div class="search-bar"><span class="ico" data-icon="Search"></span><input placeholder="Buscar termo técnico..."></div>
+            <div class="chip-row" id="chipRow">
+              <div class="chip active" data-cat="todos" onclick="filterCat(this)">Todos</div>
+              <div class="chip" data-cat="ti" onclick="filterCat(this)">TI</div>
+              <div class="chip" data-cat="metalurgia" onclick="filterCat(this)">Metalurgia</div>
+              <div class="chip" data-cat="saude" onclick="filterCat(this)">Saúde</div>
+              <div class="chip" data-cat="educacao" onclick="filterCat(this)">Educação</div>
+            </div>
+            <div id="termList"></div>
+          </div>
+          <div class="bottomnav" data-nav="glossario"></div>
+        </section>
+
+        <!-- TERM DETAIL -->
+        <section class="screen" data-screen="term">
+          <div class="screen-scroll">
+            <div class="title-row">
+              <button class="icon-btn ghost" onclick="go('glossario')"><span class="ico" data-icon="Back"></span></button>
+              <h2 id="termTitle">Termo</h2>
+            </div>
+
+            <div class="video-card" onclick="showToast('Reproduzindo vídeo do sinal')">
+              <div class="play-circle"><span class="ico" data-icon="Play"></span></div>
+              <span class="duration">0:18</span>
+            </div>
+            <div class="field-label">Vídeo de como é o sinal</div>
+
+            <div class="interp-card" onclick="showToast('Reproduzindo explicação em Libras')">
+              <span class="cc-badge">LEGENDADO</span>
+              <div class="signer"><span class="ico" data-icon="Signer"></span></div>
+              <div class="caption-strip"><span id="captionText">"é a linguagem usada para criar programas..."</span></div>
+            </div>
+            <div class="field-label">Explicação breve em Libras, com legenda</div>
+
+            <div class="field-label">Texto resumido do assunto</div>
+            <p class="body-text" id="termBody">Carregando...</p>
+
+            <div class="action-row">
+              <button class="btn btn-outline" id="favBtn" onclick="toggleFav()"><span class="ico" data-icon="HeartSm"></span> Favoritar</button>
+              <button class="btn btn-primary" onclick="showToast('Disponível offline')"><span class="ico" data-icon="Download"></span> Baixar</button>
+            </div>
+          </div>
+          <div class="bottomnav" data-nav="glossario"></div>
+        </section>
+
+        <!-- NEWS LIST -->
+        <section class="screen" data-screen="news-list">
+          <div class="screen-scroll">
+            <div class="topbar">
+              <div class="brand" style="font-size:19px">Notícias</div>
+              <button class="icon-btn ghost" onclick="go('home')"><span class="ico" data-icon="Close"></span></button>
+            </div>
+            <div id="newsList"></div>
+          </div>
+          <div class="bottomnav" data-nav="home"></div>
+        </section>
+
+        <!-- NEWS DETAIL -->
+        <section class="screen" data-screen="news-detail">
+          <div class="screen-scroll">
+            <div class="title-row">
+              <button class="icon-btn ghost" onclick="go('news-list')"><span class="ico" data-icon="Back"></span></button>
+              <h2 style="font-size:16px">Notícia</h2>
+            </div>
+            <div class="interp-card" style="height:170px" onclick="showToast('Reproduzindo notícia em Libras')">
+              <span class="cc-badge">LIBRAS</span>
+              <div class="signer"><span class="ico" data-icon="Signer"></span></div>
+              <div class="caption-strip"><span id="newsCaption">carregando legenda...</span></div>
+            </div>
+            <h3 id="newsTitle" style="font-family:'Fraunces',serif; font-size:18px; margin:16px 0 6px;"></h3>
+            <div class="news-meta" id="newsMeta" style="margin-bottom:10px;"></div>
+            <p class="body-text" id="newsBody"></p>
+          </div>
+          <div class="bottomnav" data-nav="home"></div>
+        </section>
+
+        <!-- MAPA -->
+        <section class="screen" data-screen="mapa">
+          <div class="screen-scroll">
+            <div class="topbar">
+              <div class="brand" style="font-size:19px">Mapa de acessibilidade</div>
+              <button class="icon-btn ghost" onclick="go('home')"><span class="ico" data-icon="Close"></span></button>
+            </div>
+            <div class="map-visual">
+              <div class="pin" style="left:30px; top:40px; background:var(--primary); color:#fff"><span class="ico" data-icon="Pin"></span></div>
+              <div class="pin" style="left:120px; top:90px; background:var(--teal); color:#fff"><span class="ico" data-icon="Pin"></span></div>
+              <div class="pin" style="left:200px; top:50px; background:var(--coral); color:#fff"><span class="ico" data-icon="Pin"></span></div>
+              <div class="pin" style="left:260px; top:105px; background:var(--primary); color:#fff"><span class="ico" data-icon="Pin"></span></div>
+            </div>
+            <div id="placeList"></div>
+          </div>
+          <div class="bottomnav" data-nav="mapa"></div>
+        </section>
+
+        <!-- FAVORITOS -->
+        <section class="screen" data-screen="favoritos">
+          <div class="screen-scroll">
+            <div class="topbar">
+              <div class="brand" style="font-size:19px">Favoritos</div>
+              <button class="icon-btn ghost" onclick="go('home')"><span class="ico" data-icon="Close"></span></button>
+            </div>
+            <div id="favList"></div>
+          </div>
+          <div class="bottomnav" data-nav="favoritos"></div>
+        </section>
+
+        <!-- OFFLINE -->
+        <section class="screen" data-screen="offline">
+          <div class="screen-scroll">
+            <div class="topbar">
+              <div class="brand" style="font-size:19px">Modo Offline</div>
+              <button class="icon-btn ghost" onclick="go('home')"><span class="ico" data-icon="Close"></span></button>
+            </div>
+            <div class="storage-card">
+              <div class="top">
+                <span style="font-weight:800; font-size:13px">Armazenamento usado</span>
+                <span style="font-weight:800; font-size:13px">34%</span>
+              </div>
+              <div class="storage-bar"><i></i></div>
+              <p style="font-size:11.5px; margin:10px 0 0; opacity:.9">6 itens salvos para acesso sem internet</p>
+            </div>
+            <div class="section-label" style="margin-top:0">Disponível offline</div>
+            <div id="offlineList"></div>
+          </div>
+          <div class="bottomnav" data-nav="offline"></div>
+        </section>
+
+      </div>
+
+      <div class="sheet-overlay" id="sheetOverlay">
+        <div class="sheet">
+          <div class="sheet-handle"></div>
+          <h4>Sugerir um termo</h4>
+          <p>Ajude a comunidade — sua sugestão entra na fila de produção da Move.</p>
+          <input placeholder="Nome do termo (ex: Banco de dados)">
+          <textarea placeholder="Por que esse termo é importante?"></textarea>
+          <div class="action-row" style="margin-top:4px">
+            <button class="btn btn-outline" onclick="closeSheet()">Cancelar</button>
+            <button class="btn btn-primary" onclick="submitSuggestion()">Enviar sugestão</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- ICONS ---------- */
+function iconBook(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 013 3v13a2 2 0 00-2-2H2z"/><path d="M22 4h-7a3 3 0 00-3 3v13a2 2 0 012-2h8z"/></svg>`;}
+function iconMap(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>`;}
+function iconHeart(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.1 2.3 4 6.4 4c2.3 0 3.9 1.3 5.6 3.3C13.7 5.3 15.3 4 17.6 4 21.7 4 23.6 8.1 22 11.8 19.5 16.4 12 21 12 21z"/></svg>`;}
+function iconHeartSm(){return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.1 2.3 4 6.4 4c2.3 0 3.9 1.3 5.6 3.3C13.7 5.3 15.3 4 17.6 4 21.7 4 23.6 8.1 22 11.8 19.5 16.4 12 21 12 21z"/></svg>`;}
+function iconDownload(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;}
+function iconHome(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>`;}
+function iconChev(){return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;}
+function iconBack(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>`;}
+function iconClose(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;}
+function iconSearch(){return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;}
+function iconPlay(){return `<svg viewBox="0 0 24 24" fill="#5B3CC4"><polygon points="6 4 20 12 6 20"/></svg>`;}
+function iconPlus(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;}
+function iconCode(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`;}
+function iconNet(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v6M12 13l-6 4M12 13l6 4"/></svg>`;}
+function iconHands(){return `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2a1.5 1.5 0 013 0v8h1V4a1.5 1.5 0 013 0v6h1V6a1.5 1.5 0 013 0v9c0 3.3-2.7 6-6 6h-2c-2 0-3.4-.8-4.5-2.3L3 12.4a1.4 1.4 0 012.2-1.7L8 13.5V2z"/></svg>`;}
+function iconPin(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>`;}
+function iconSigner(){return `<svg width="64" height="78" viewBox="0 0 64 78" fill="none">
+  <ellipse cx="32" cy="20" rx="13" ry="14" fill="#F4E3D3"/>
+  <path d="M19 20c0-9 6-15 13-15s13 6 13 15" fill="#2A1B5E"/>
+  <path d="M14 70c0-16 8-28 18-28s18 12 18 28" fill="#EFE9FB"/>
+  <path d="M19 46c-7 4-9 11-9 11l9 4 6-9" fill="#F4E3D3"/>
+  <path d="M45 46c7 4 9 11 9 11l-9 4-6-9" fill="#F4E3D3"/>
+  <circle cx="27" cy="19" r="1.6" fill="#2A1B5E"/>
+  <circle cx="37" cy="19" r="1.6" fill="#2A1B5E"/>
+  <path d="M27 26q5 3 10 0" stroke="#B5895F" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>`;}
+
+/* ---------- DATA ---------- */
+const TERMS = {
+  programacao:{title:'Programação', cat:'ti', tag:'TI', initial:'P', color:'var(--primary)', bg:'var(--primary-light)',
+    body:'Programação é a forma de dar instruções para o computador, escritas em uma linguagem que ele entende, para criar sites, aplicativos e sistemas.',
+    caption:'"é a linguagem usada para criar programas e aplicativos..."'},
+  rede:{title:'Rede de Computadores', cat:'ti', tag:'TI', initial:'R', color:'#0B7A76', bg:'var(--teal-light)',
+    body:'Conjunto de computadores conectados entre si, capazes de trocar informações e compartilhar recursos como internet e arquivos.',
+    caption:'"é quando vários computadores se conectam e trocam informação..."'},
+  soldagem:{title:'Soldagem', cat:'metalurgia', tag:'Metalurgia', initial:'S', color:'#A6760A', bg:'#FFF3D6',
+    body:'Processo que une duas peças de metal usando calor ou pressão, muito usado na construção e na indústria.',
+    caption:'"é o processo de juntar metais usando calor..."'},
+  liga:{title:'Liga Metálica', cat:'metalurgia', tag:'Metalurgia', initial:'L', color:'var(--coral)', bg:'var(--coral-light)',
+    body:'Mistura de dois ou mais metais, criada para ficar mais resistente, leve ou durável do que os metais separados.',
+    caption:'"é a mistura de metais para criar um material mais forte..."'},
+  triagem:{title:'Triagem', cat:'saude', tag:'Saúde', initial:'T', color:'#0B7A76', bg:'var(--teal-light)',
+    body:'Primeira avaliação do paciente em um atendimento de saúde, usada para identificar a gravidade do caso e a ordem de atendimento.',
+    caption:'"é a primeira avaliação para saber a gravidade do caso..."'},
+  inclusao:{title:'Inclusão Escolar', cat:'educacao', tag:'Educação', initial:'I', color:'var(--primary)', bg:'var(--primary-light)',
+    body:'Garantia de que todos os estudantes, com ou sem deficiência, aprendam juntos no mesmo ambiente, com os recursos que cada um precisa.',
+    caption:'"é garantir que todos aprendam juntos, com os recursos certos..."'}
+};
+
+const NEWS = {
+  n1:{title:'Senac abre inscrições para curso piloto de TI em Libras', date:'28 jun', cat:'Senac',
+    body:'O Senac abriu inscrições para a primeira turma piloto com conteúdo técnico de TI totalmente traduzido em Libras, em parceria com a Move.',
+    caption:'"as inscrições para o curso piloto já estão abertas..."', color:'var(--primary)'},
+  n2:{title:'Move lança 50 novos vídeos no glossário', date:'24 jun', cat:'Move',
+    body:'Foram publicados 50 novos vídeos em Libras cobrindo termos de Metalurgia e Saúde, ampliando o acervo do glossário interativo.',
+    caption:'"cinquenta novos vídeos já estão disponíveis no glossário..."', color:'#0B7A76'},
+  n3:{title:'Vagas para profissionais bilíngues em Libras crescem 30%', date:'19 jun', cat:'Mercado',
+    body:'Levantamento recente mostra aumento na procura por profissionais fluentes em Libras em empresas de tecnologia e saúde.',
+    caption:'"as vagas para profissionais bilíngues cresceram 30% este ano..."', color:'var(--coral)'}
+};
+
+const PLACES = [
+  {name:'Senac Unidade Centro', tag:'Escola · Atendimento em Libras', color:'var(--primary)', bg:'var(--primary-light)'},
+  {name:'Empresa Move', tag:'Produtora · Conteúdo acessível', color:'#0B7A76', bg:'var(--teal-light)'},
+  {name:'Biblioteca Municipal', tag:'Serviço público · Intérprete disponível', color:'var(--coral)', bg:'var(--coral-light)'},
+  {name:'Posto de Saúde Vila Nova', tag:'Saúde · Atendimento em Libras', color:'#A6760A', bg:'#FFF3D6'}
+];
+
+let favorites = new Set(['programacao','n1']);
+
+/* ---------- NAV ---------- */
+let stack = ['home'];
+function go(name){
+  document.querySelectorAll('.screen').forEach(s=>{s.classList.remove('active','under');});
+  document.querySelector(`[data-screen="${stack[stack.length-1]}"]`)?.classList.add('under');
+  stack.push(name);
+  requestAnimationFrame(()=>{
+    document.querySelector(`[data-screen="${name}"]`).classList.add('active');
+  });
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll(`.nav-btn[data-root="${rootOf(name)}"]`).forEach(b=>b.classList.add('active'));
+}
+function rootOf(name){
+  if(['home'].includes(name)) return 'home';
+  if(['glossario','term'].includes(name)) return 'glossario';
+  if(['mapa'].includes(name)) return 'mapa';
+  if(['favoritos'].includes(name)) return 'favoritos';
+  if(['offline'].includes(name)) return 'offline';
+  if(['news-list','news-detail'].includes(name)) return 'home';
+  return 'home';
+}
+
+function bottomNav(active){
+  const items = [
+    {id:'home', label:'Início', icon:iconHome()},
+    {id:'glossario', label:'Glossário', icon:iconBook()},
+    {id:'mapa', label:'Mapa', icon:iconMap()},
+    {id:'favoritos', label:'Favoritos', icon:iconHeart()},
+    {id:'offline', label:'Offline', icon:iconDownload()}
+  ];
+  return `<div class="bottomnav">${items.map(it=>`<button class="nav-btn ${it.id===active?'active':''}" data-root="${it.id}" onclick="go('${it.id}')">${it.icon}<span>${it.label}</span></button>`).join('')}</div>`;
+}
+
+/* ---------- RENDER ---------- */
+function renderTerms(filter='todos'){
+  const list = document.getElementById('termList');
+  list.innerHTML = Object.entries(TERMS).filter(([k,t])=>filter==='todos'||t.cat===filter).map(([k,t])=>`
+    <div class="term-card" onclick="openTerm('${k}')">
+      <div class="badge" style="background:${t.bg}; color:${t.color}">${t.initial}</div>
+      <div class="info"><h5>${t.title}</h5><span class="tag">${t.tag}</span></div>
+      <span class="chev">${iconChev()}</span>
+    </div>`).join('');
+}
+function filterCat(el){
+  document.querySelectorAll('#chipRow .chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderTerms(el.dataset.cat);
+}
+function openTerm(key){
+  const t = TERMS[key];
+  document.getElementById('termTitle').textContent = t.title;
+  document.getElementById('termBody').textContent = t.body;
+  document.getElementById('captionText').textContent = t.caption;
+  document.querySelector('[data-screen="term"]').dataset.key = key;
+  updateFavBtn(key);
+  go('term');
+}
+function updateFavBtn(key){
+  const btn = document.getElementById('favBtn');
+  const isFav = favorites.has(key);
+  btn.classList.toggle('saved', isFav);
+  btn.innerHTML = `${iconHeartSm()} ${isFav?'Favoritado':'Favoritar'}`;
+}
+function toggleFav(){
+  const key = document.querySelector('[data-screen="term"]').dataset.key;
+  if(favorites.has(key)){favorites.delete(key); showToast('Removido dos favoritos');}
+  else {favorites.add(key); showToast('Salvo nos favoritos');}
+  updateFavBtn(key);
+}
+
+function renderNews(){
+  const list = document.getElementById('newsList');
+  list.innerHTML = Object.entries(NEWS).map(([k,n])=>`
+    <div class="news-card" onclick="openNews('${k}')">
+      <div class="news-thumb" style="background:linear-gradient(135deg, ${n.color}, #2A1B5E)">
+        <div class="play-circle">${iconPlay()}</div>
+      </div>
+      <div class="news-body">
+        <h5>${n.title}</h5>
+        <div class="news-meta"><span>${n.date}</span><span>·</span><span>${n.cat}</span>
+          <span class="libras-tag">${iconHands()} Libras</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function openNews(key){
+  const n = NEWS[key];
+  document.getElementById('newsTitle').textContent = n.title;
+  document.getElementById('newsBody').textContent = n.body;
+  document.getElementById('newsCaption').textContent = n.caption;
+  document.getElementById('newsMeta').innerHTML = `<span>${n.date}</span><span>·</span><span>${n.cat}</span> <span class="libras-tag">${iconHands()} Libras</span>`;
+  go('news-detail');
+}
+
+function renderPlaces(){
+  document.getElementById('placeList').innerHTML = PLACES.map(p=>`
+    <div class="place-card">
+      <div class="place-icon" style="background:${p.bg}; color:${p.color}">${iconPin()}</div>
+      <div>
+        <h5>${p.name}</h5>
+        <p>${p.tag}</p>
+        <span class="libras-tag">${iconHands()} Atendimento em Libras</span>
+      </div>
+    </div>`).join('');
+}
+
+function renderFavorites(){
+  const list = document.getElementById('favList');
+  if(favorites.size===0){
+    list.innerHTML = `<div class="empty-state"><div class="ic">${iconHeart()}</div><h4>Nenhum favorito ainda</h4><p>Toque no coração de um termo ou notícia para salvar aqui.</p></div>`;
+    return;
+  }
+  let html = '';
+  favorites.forEach(key=>{
+    if(TERMS[key]){
+      const t = TERMS[key];
+      html += `<div class="term-card" onclick="openTerm('${key}')">
+        <div class="badge" style="background:${t.bg}; color:${t.color}">${t.initial}</div>
+        <div class="info"><h5>${t.title}</h5><span class="tag">${t.tag}</span></div>
+        <span class="chev">${iconChev()}</span></div>`;
+    } else if(NEWS[key]){
+      const n = NEWS[key];
+      html += `<div class="mini-item" onclick="openNews('${key}')">
+        <div class="mini-thumb" style="background:linear-gradient(135deg, ${n.color}, #2A1B5E)">${iconPlay()}</div>
+        <div class="body"><h5>${n.title}</h5><p>${n.cat} · ${n.date}</p></div>
+        <span class="chev">${iconChev()}</span></div>`;
+    }
+  });
+  list.innerHTML = html;
+}
+
+function renderOffline(){
+  const items = [
+    {label:'Programação', sub:'Glossário · TI'},
+    {label:'Rede de Computadores', sub:'Glossário · TI'},
+    {label:'Soldagem', sub:'Glossário · Metalurgia'},
+    {label:'Senac abre inscrições...', sub:'Notícia · Senac'},
+    {label:'Mapa — região central', sub:'Locais salvos'},
+    {label:'Inclusão Escolar', sub:'Glossário · Educação'}
+  ];
+  document.getElementById('offlineList').innerHTML = items.map(i=>`
+    <div class="offline-row">
+      <div class="check-dot">${checkSvg()}</div>
+      <div style="flex:1"><h5 style="margin:0 0 2px; font-size:13.5px; font-weight:700">${i.label}</h5><p style="margin:0; font-size:11.5px; color:var(--muted)">${i.sub}</p></div>
+    </div>`).join('');
+}
+function checkSvg(){return `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;}
+
+/* ---------- SHEET / TOAST ---------- */
+function openSheet(){document.getElementById('sheetOverlay').classList.add('show');}
+function closeSheet(){document.getElementById('sheetOverlay').classList.remove('show');}
+function submitSuggestion(){closeSheet(); showToast('Sugestão enviada para a Move 💜');}
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 1900);
+}
+
+/* ---------- HYDRATE STATIC ICONS & NAVS ---------- */
+const ICON_MAP = {
+  Back:iconBack, Book:iconBook, Chev:iconChev, Close:iconClose, Code:iconCode,
+  Download:iconDownload, Hands:iconHands, Heart:iconHeart, HeartSm:iconHeartSm,
+  Map:iconMap, Net:iconNet, Pin:iconPin, Play:iconPlay, Plus:iconPlus,
+  Search:iconSearch, Signer:iconSigner
+};
+function hydrateStatics(){
+  document.querySelectorAll('[data-icon]').forEach(el=>{
+    const fn = ICON_MAP[el.dataset.icon];
+    if(fn) el.innerHTML = fn();
+  });
+  document.querySelectorAll('[data-nav]').forEach(el=>{
+    el.outerHTML = bottomNav(el.dataset.nav);
+  });
+}
+hydrateStatics();
+
+/* ---------- INIT ---------- */
+renderTerms();
+renderNews();
+renderPlaces();
+renderFavorites();
+renderOffline();
+
+function tickClock(){
+  const d = new Date();
+  document.getElementById('clock').textContent = d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+tickClock(); setInterval(tickClock, 30000);
+</script>
+</body>
+</html>
