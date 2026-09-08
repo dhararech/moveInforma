@@ -1,0 +1,300 @@
+/* ==========================================================================
+   Move Informa — Design System
+   Paleta e tipografia centralizadas para todas as páginas do projeto.
+   Rosa como cor de assinatura da marca, com azul, laranja e âmbar como apoio.
+   ========================================================================== */
+
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: #221B33;
+  background-color: #FAF8FF;
+  background-image:
+    radial-gradient(circle at 8% 8%, rgba(229, 23, 132, 0.12), transparent 42%),
+    radial-gradient(circle at 92% 18%, rgba(0, 100, 212, 0.08), transparent 38%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+  font-family: "Fredoka", "Segoe UI", sans-serif;
+  font-weight: 600;
+}
+
+a {
+  color: #E51784;
+}
+
+/* ---------- Navbar ---------- */
+.move-navbar {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #E7E1F5;
+  padding-top: .65rem;
+  padding-bottom: .65rem;
+}
+
+.move-navbar .navbar-brand {
+  font-size: 1.4rem;
+  color: #221B33;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.move-navbar .navbar-brand .dot {
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #E51784, #0064D4);
+  display: inline-block;
+}
+
+.move-navbar .nav-link {
+  font-weight: 500;
+  color: #6B6478 !important;
+  border-radius: 999px;
+  padding: .5rem 1rem !important;
+  margin: 0 .15rem;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.move-navbar .nav-link:hover {
+  background-color: rgba(229, 23, 132, 0.08);
+  color: #E51784 !important;
+}
+
+.move-navbar .nav-link.active {
+  background: linear-gradient(135deg, #E51784, #C11169);
+  color: #fff !important;
+}
+
+.move-navbar .btn-search {
+  border-radius: 999px;
+  border: 1px solid #E7E1F5;
+}
+
+/* ---------- Botões ---------- */
+.btn-move-primary {
+  background: linear-gradient(135deg, #E51784, #99105A);
+  border: none;
+  color: #fff;
+  border-radius: 999px;
+  padding: .55rem 1.4rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px -6px rgba(229, 23, 132, 0.35);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.btn-move-primary:hover {
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px -12px rgba(229, 23, 132, 0.45);
+}
+
+.btn-move-outline {
+  border-radius: 999px;
+  border: 1.5px solid #E7E1F5;
+  background: #fff;
+  color: #221B33;
+  font-weight: 500;
+  padding: .5rem 1.3rem;
+  transition: border-color .15s ease, color .15s ease, background-color .15s ease;
+}
+
+.btn-move-outline:hover,
+.btn-move-outline.active {
+  border-color: #E51784;
+  color: #E51784;
+  background: rgba(229, 23, 132, 0.06);
+}
+
+.btn-move-ghost {
+  border-radius: 999px;
+  border: 1.5px solid #E7E1F5;
+  background: #fff;
+  color: #6B6478;
+  font-weight: 500;
+  padding: .4rem 1.1rem;
+}
+
+.btn-move-ghost:hover {
+  border-color: #0064D4;
+  color: #0064D4;
+}
+
+/* ---------- Hero ---------- */
+.move-hero {
+  padding: 3.5rem 0 2.5rem;
+}
+
+.move-hero .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .75rem;
+  font-weight: 700;
+  color: #E51784;
+}
+
+.move-hero h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.move-hero p.lead {
+  color: #6B6478;
+  max-width: 46ch;
+}
+
+/* ---------- Carousel ---------- */
+.move-carousel {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -12px rgba(229, 23, 132, 0.35);
+}
+
+.move-carousel .carousel-item img {
+  height: 340px;
+  object-fit: cover;
+  filter: saturate(1.05);
+}
+
+.move-carousel .carousel-caption {
+  text-align: left;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.25rem;
+  background: linear-gradient(0deg, rgba(34,27,51,.75), transparent 130%);
+  border-radius: 10px;
+  padding: 1rem 1.25rem .25rem;
+}
+
+/* ---------- Cards ---------- */
+.move-card {
+  background: #FFFFFF;
+  border: 1px solid #E7E1F5;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px -6px rgba(34, 27, 51, 0.15);
+  transition: transform .18s ease, box-shadow .18s ease;
+  height: 100%;
+}
+
+.move-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px -12px rgba(229, 23, 132, 0.30);
+}
+
+.move-card .icon-badge {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(229, 23, 132, 0.10);
+  margin-bottom: .75rem;
+}
+
+.move-card .icon-badge img {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.badge-category {
+  font-weight: 600;
+  font-size: .7rem;
+  letter-spacing: .03em;
+  border-radius: 999px;
+  padding: .35em .75em;
+}
+
+.badge-ti       { background: rgba(0, 100, 212, .12); color: #003F87; }
+.badge-industria{ background: rgba(229, 23, 132, .14); color: #99105A; }
+.badge-saude    { background: rgba(253, 175, 0, .18); color: #8B6000; }
+.badge-educacao { background: rgba(235, 88, 0, .14); color: #813000; }
+
+/* ---------- Seções ---------- */
+.section-title {
+  font-size: 1.6rem;
+  margin-bottom: .25rem;
+}
+
+.section-subtitle {
+  color: #6B6478;
+  margin-bottom: 2rem;
+}
+
+.section-badge-soon {
+  font-size: .75rem;
+  background: rgba(34, 27, 51, .06);
+  color: #6B6478;
+  border-radius: 999px;
+  padding: .3em .8em;
+}
+
+/* ---------- Filtros (Glossário / Offline / Favoritos) ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin: 1.5rem 0 2rem;
+}
+
+/* ---------- Empty state ---------- */
+.move-empty {
+  border: 1.5px dashed #E7E1F5;
+  border-radius: 16px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: #6B6478;
+}
+
+/* ---------- Footer ---------- */
+.move-footer {
+  border-top: 1px solid #E7E1F5;
+  margin-top: 4rem;
+  padding: 1.75rem 0;
+  color: #6B6478;
+  font-size: .875rem;
+}
+
+/* ---------- Botão fechar/voltar flutuante ---------- */
+.btn-float-close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 1030;
+}
+
+/* ---------- Vídeo vertical (gravado no celular) ---------- */
+.video-vertical-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.video-vertical {
+  width: 100%;
+  max-width: 260px;   /* controla o tamanho geral do vídeo — aumente ou diminua esse valor */
+  max-height: 460px;  /* trava a altura pra não ficar gigante e forçar rolagem */
+  border-radius: 12px;
+  background: #000;
+  display: block;
+}
+
+@media (max-width: 576px) {
+  .video-vertical {
+    max-width: 220px;
+    max-height: 390px;
+  }
+}
+
+/* ---------- Utilidades ---------- */
+.container-page {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (max-width: 576px) {
+  .move-carousel .carousel-item img {
+    height: 220px;
+  }
+}

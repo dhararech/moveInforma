@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Move Informa — Glossário — Variável</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="../css/style.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../img/favicon.png">
+</head>
+<body>
+
+  <!-- Navbar (igual a todo o resto do site) -->
+  <nav class="navbar navbar-expand-lg move-navbar sticky-top">
+    <div class="container-page d-flex flex-wrap">
+      <a class="navbar-brand" href="../pietro/pagInicial.html"><span class="dot"></span>Move Informa</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMove" aria-controls="navbarMove" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMove">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="../pietro/pagInicial.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="Glossario.html">Glossário</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Mapa</a></li>
+          <li class="nav-item"><a class="nav-link" href="../gabi/favoritos.html">Favoritos</a></li>
+          <li class="nav-item"><a class="nav-link" href="../pedro/offline.html">Offline</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-page py-4" style="max-width: 760px;">
+
+    <a href="Glossario.html" class="link-muted text-decoration-none small">← Voltar ao Glossário</a>
+
+    <div class="d-flex align-items-center gap-2 mt-3 mb-1">
+      <span class="badge-category badge-ti">TI</span>
+    </div>
+    <h1 class="section-title mb-1">Backup</h1>
+    <p class="section-subtitle">
+      Processo de cópia e armazenamento seguro dos dados e sistemas de TI, garantindo a recuperação das informações em caso de falhas, perda de dados, ataques cibernéticos ou outros incidentes.
+    </p>
+
+    <!--
+      NOTA PRA QUEM FOR CONECTAR ISSO AO BANCO DEPOIS:
+      Os dois vídeos abaixo estão FIXOS de propósito, só pra essa demonstração.
+      Quando essa tela virar dinâmica (puxando o termo pelo "?id=" da URL,
+      igual foi feito nas outras telas), cada <source src="..."> aqui vira
+      um campo "video_url" vindo da tabela termos_glossario, e os textos
+      viram o campo de transcrição correspondente.
+    -->
+
+    <!-- Vídeo 1: o que é uma variável -->
+    <div class="move-card p-4 mb-4">
+      <h5 class="mb-3">Sinal de Backup</h5>
+      
+      <div class="video-vertical-wrap">
+  <video class="video-vertical" controls>
+    <source src="../img/video/backup01.mp4" type="video/mp4">
+  </video>
+</div>
+      <p class="text-muted small mt-3 mb-0">
+        Sinal para Backup     </p>
+    </div>
+
+    <!-- Vídeo 2: exemplo prático -->
+    <div class="move-card p-4">
+      <h5 class="mb-3">Exemplo prático</h5>
+       <div class="video-vertical-wrap">
+      <video class="video-vertical" controls>
+    <source src="../img/video/backup02.mp4" type="video/mp4">
+  </video>
+</div>
+      <p class="text-muted small mt-3 mb-0">
+        <strong>Transcrição:</strong> Backup é uma cópia de segurança dos seus arquivos. Serve para recuperar o arquivo caso o original seja perdido ou apagado.
+      </p>
+    </div>
+
+  </main>
+
+  <footer class="move-footer">
+    <div class="container-page d-flex flex-wrap justify-content-between gap-2">
+      <span>© 2026 Move Informa</span>
+      <span>Desenvolvido por Senac RS Caxias do Sul - Todos os direitos reservados</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
